@@ -3,7 +3,6 @@ package view;
 import dto.EmployeeCreateRequest;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 
 public class EmployeeView {
@@ -12,6 +11,7 @@ public class EmployeeView {
 
     public EmployeeCreateRequest createEmployee() {
         System.out.println("=== [[ Employee Creation ]] ===");
+
         System.out.print("[+] Input First Name: ");
         String firstName = scanner.nextLine();
 
