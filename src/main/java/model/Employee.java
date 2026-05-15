@@ -12,7 +12,7 @@ import java.time.format.DateTimeFormatter;
 @ToString
 public class Employee {
 
-    private static Long nextId = 1L;
+//    private static Long nextId = 1L;
 //    private static DateTimeFormatter hireDateFmt = DateTimeFormatter
 //            .ofPattern("dd-MM-yyyy");
     @NonNull
@@ -23,7 +23,7 @@ public class Employee {
     private LocalDate hireDate;
 
     public Employee(String firstName, String lastName, Double salary, LocalDate hireDate) {
-        this.id = nextId++;
+//        this.id = nextId++;
         this.firstName = firstName;
         this.lastName = lastName;
         this.salary = salary;

@@ -3,7 +3,6 @@ package database;
 import model.Employee;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class EmployeeDb {
