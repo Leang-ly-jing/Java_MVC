@@ -2,6 +2,7 @@ package service.impl;
 
 import dto.EmployeeCreateRequest;
 import dto.EmployeeResponse;
+import dto.EmployeeUpdateRequest;
 import exceptions.EmployeeException;
 import mapper.EmployeeMapper;
 import model.Employee;
@@ -45,6 +46,28 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    public EmployeeResponse updateEmployeeById(Long id, EmployeeCreateRequest request) {
+        Employee existing = repository.findById(id);
+        if (existing == null) {
+            throw new EmployeeException("Employee with id " + id + " not found.");
+        }
+
+        Employee updated = mapper.fromEmployeeCreateRequest(request);
+        updated.setId(id);
+
+        return mapper.toEmployeeResponse(repository.update(updated));
+    }
+
+    @Override
+    public void deleteEmployeeById(Long id) {
+        Employee existing = repository.findById(id);
+        if (existing == null) {
+            throw new EmployeeException("Employee with id " + id + " not found.");
+        }
+        repository.deleteById(id);
+    }
+
+    @Override
     public EmployeeResponse getEmployeeById(Long id) throws EmployeeException {
         return repository.findAll().stream()
                 .filter(emp -> emp.getId().equals(id))
@@ -54,5 +77,6 @@ public class EmployeeServiceImpl implements EmployeeService {
                         () -> new EmployeeException("Employee Not Found")
                 );
     }
+
 
 }

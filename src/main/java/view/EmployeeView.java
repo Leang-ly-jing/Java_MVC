@@ -2,6 +2,7 @@ package view;
 
 import dto.EmployeeCreateRequest;
 import dto.EmployeeResponse;
+import dto.EmployeeUpdateRequest;
 import org.nocrala.tools.texttablefmt.BorderStyle;
 import org.nocrala.tools.texttablefmt.Table;
 
@@ -28,6 +29,17 @@ public class EmployeeView {
                 firstName, lastName, salary, hireDate
         );
     }
+    public EmployeeCreateRequest updateEmployee() {
+        System.out.println("=== [[ Employee Update ]] ===");
+
+        String firstName = getStringInput(scanner, "[+] Input First Name: ");
+        String lastName = getStringInput(scanner, "[+] Input Last Name: ");
+        Double salary = getDoubleInput(scanner, "[+] Input Salary: ");
+        LocalDate hireDate = getDateTimeInput(scanner, "[+] Input Hire Date(yyyy-MM-dd): ");
+
+        return new EmployeeCreateRequest(firstName, lastName, salary, hireDate);
+    }
+
 
     public Long inputId() {
         while (true) {
@@ -86,6 +98,7 @@ public class EmployeeView {
 
         }
     }
+
 
     public void displayEmployeeResponse(EmployeeResponse response, String context) {
 

@@ -95,6 +95,82 @@ public class EmployeeRepository {
         }
 
         return singleRecord;
+
+    }
+    public Employee findById(Long id) {
+        String sql = "select * from employees where id = ?";
+
+        try (Connection conn = DbConnection.getConnection();
+             PreparedStatement pts = conn.prepareStatement(sql)) {
+
+            pts.setLong(1, id);
+
+            try (ResultSet rs = pts.executeQuery()) {
+                if (rs.next()) {
+                    Employee emp = new Employee();
+                    emp.setId(rs.getLong("id"));
+                    emp.setFirstName(rs.getString("first_name"));
+                    emp.setLastName(rs.getString("last_name"));
+                    emp.setSalary(rs.getDouble("salary"));
+                    emp.setHireDate(rs.getDate("hire_date").toLocalDate());
+                    return emp;
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Employee not found!!!!");
+        }
+        return null;
+    }
+
+    public int deleteById(Long id) {
+        String sql = "delete from employees where id = ?";
+
+        try (Connection conn = DbConnection.getConnection();
+             PreparedStatement pts = conn.prepareStatement(sql)) {
+
+            pts.setLong(1, id);
+            return pts.executeUpdate(); // returns 1 if deleted, 0 if not found
+
+        } catch (SQLException e) {
+            System.out.println("delete employee fail!!!!");
+        }
+        return 0;
+    }
+
+    public Employee update(Employee employee) {
+        String sql = """
+            update employees
+            set first_name = ?, last_name = ?, salary = ?, hire_date = ?
+            where id = ?
+            returning *;
+            """;
+
+        try (Connection conn = DbConnection.getConnection();
+             PreparedStatement pts = conn.prepareStatement(sql)) {
+
+            pts.setString(1, employee.getFirstName());
+            pts.setString(2, employee.getLastName());
+            pts.setDouble(3, employee.getSalary());
+            pts.setDate(4, Date.valueOf(employee.getHireDate()));
+            pts.setLong(5, employee.getId());
+
+            try (ResultSet rs = pts.executeQuery()) {
+                if (rs.next()) {
+                    Employee updated = new Employee();
+                    updated.setId(rs.getLong("id"));
+                    updated.setFirstName(rs.getString("first_name"));
+                    updated.setLastName(rs.getString("last_name"));
+                    updated.setSalary(rs.getDouble("salary"));
+                    updated.setHireDate(rs.getDate("hire_date").toLocalDate());
+                    return updated;
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("update employee fail!!!");
+        }
+        return null;
     }
 
 

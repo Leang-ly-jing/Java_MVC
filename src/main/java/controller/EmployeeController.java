@@ -2,6 +2,7 @@ package controller;
 
 import dto.EmployeeCreateRequest;
 import dto.EmployeeResponse;
+import dto.EmployeeUpdateRequest;
 import exceptions.EmployeeException;
 import service.EmployeeService;
 import view.EmployeeView;
@@ -28,7 +29,16 @@ public class EmployeeController {
 
     }
 
-    public void update() {}
+    public void delete() {
+        try {
+            Long id = view.inputId();
+            service.deleteEmployeeById(id);
+            System.out.println("Employee deleted successfully.");
+        } catch (EmployeeException e) {
+            System.out.println("Info: " + e.getMessage());
+        }
+    }
+
 
     public void getAll() {
 
@@ -45,8 +55,17 @@ public class EmployeeController {
 
         view.displayEmployeeResponse(response, "Employee Details");
     }
+    public void update() {
+        try {
+            Long id = view.inputId();
+            EmployeeCreateRequest request = view.updateEmployee();
+            EmployeeResponse response = service.updateEmployeeById(id, request);
+            view.displayEmployeeResponse(response, "Updated Employee");
+        } catch (EmployeeException e) {
+            System.out.println("Info: " + e.getMessage());
+        }
+    }
 
-    public void delete() {}
 
     public void start() {
         while (true) {
